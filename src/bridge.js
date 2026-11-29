@@ -133,7 +133,7 @@ function addTower(b, sCenter) {
     for (const side2 of [-1, 1]) {
       for (let i = 0; i < 5; i++) {
         const y = -26 + i * 6.4;
-        b.box('quartzSoft', side2 * 5.72, y, sCenter, 0.5, 4.6, depth + 0.7);
+        b.box('quartzSoft', side2 * 5.76, y, sCenter, 0.5, 4.6, depth + 0.7);
       }
     }
   }
