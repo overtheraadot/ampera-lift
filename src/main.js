@@ -370,6 +370,27 @@ window.__game = {
     running = true;
     clock.getDelta();
   },
+  reset() {
+    coins = 0;
+    round = 1;
+    won = false;
+    running = true;
+    winEl.classList.add('hidden');
+    elCoins.textContent = '0';
+    elRound.innerHTML = `1 <em>/ ${C.TOTAL_ROUNDS}</em>`;
+    lift.downTime = C.DOWN_TIME_START;
+    lift.phase = 'down';
+    lift.t = 0;
+    lift.height = 0;
+    if (liftSpan) liftSpan.position.y = 0;
+    player.u = 0;
+    player.s = 6;
+    player.yaw = startYaw;
+    player.pitch = -0.03;
+    vel.u = 0;
+    vel.s = 0;
+    bobPhase = 0;
+  },
   setPose(u, s, yaw = startYaw, pitch = -0.03) {
     player.u = u; player.s = s; player.yaw = yaw; player.pitch = pitch;
     vel.u = 0; vel.s = 0;
