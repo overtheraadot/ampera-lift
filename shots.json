@@ -1,0 +1,22 @@
+[
+  {
+    "name": "01-hero-bridge.png",
+    "scene": "Cover: both identical white towers with the deck down, road running between them, cables out to the banks and the city on both sides of the Musi.",
+    "camera": "free cam, local (u, y, s) position (-44, -11, 52) looking at (4, -27, 180), lift set to down"
+  },
+  {
+    "name": "02-tower-passage.png",
+    "scene": "First person on the road, about to walk through the 11-block-wide, 3-block-high tower passage.",
+    "camera": "free cam at (0, -30.2, 116) looking at (0, -30.4, 152)"
+  },
+  {
+    "name": "03-lift-raised.png",
+    "scene": "The twist at work: the centre span lifted 12 blocks between the towers, pink-lit edges visible, HUD reading SPAN UP, seen from the river.",
+    "camera": "free cam at (46, -14, 133) looking at (0, -25, 152), lift set to up"
+  },
+  {
+    "name": "04-coin-finish.png",
+    "scene": "The far end: the pink make.fun coin under the finish gantry, houses beside the road, HUD at round 1 with 0 coins.",
+    "camera": "free cam at (3.4, -29.6, 275) looking at (0, -30.1, 287), lift set to down"
+  }
+]

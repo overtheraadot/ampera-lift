@@ -1,5 +1,6 @@
 node_modules/
 dist/
+out/
 .world-src/
 map-preview.png
 map-full.png
