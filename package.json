@@ -5,11 +5,11 @@
   "type": "module",
   "description": "Ampera Lift — a playable voxel crossing of the real Ampera Bridge, Palembang",
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
-    "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0",
+    "dev": "node serve.ts",
+    "start": "node serve.ts",
     "extract": "node tools/extract-world.mjs",
-    "shot": "node tools/screenshot.mjs"
+    "shot": "node tools/shots.mjs",
+    "verify": "node tools/verify.mjs"
   },
   "dependencies": {
     "three": "^0.187.0"
@@ -19,7 +19,6 @@
     "playwright": "^1.65.1",
     "pngjs": "^7.0.0",
     "prismarine-chunk": "^1.39.0",
-    "prismarine-provider-anvil": "^2.13.0",
-    "vite": "^7.1.0"
+    "prismarine-provider-anvil": "^2.13.0"
   }
 }

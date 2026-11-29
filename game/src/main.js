@@ -1,14 +1,24 @@
-import * as THREE from 'three';
+// Ampera Lift: renderer, sky, player, lift state machine, HUD and rounds.
+// THREE is the vendored global loaded by index.html before this module.
 import { loadWorld, buildTerrain } from './world.js';
 import { buildBridge, createCoin } from './bridge.js';
 import * as C from './config.js';
 
 // ------------------------------------------------------------------ renderer
+// The vendored build defaults to legacy colour handling; use the linear workflow
+// the authored hex colours expect (three >= 152 does this by default).
+if (THREE.ColorManagement && 'legacyMode' in THREE.ColorManagement) THREE.ColorManagement.legacyMode = false;
+
 const canvas = document.getElementById('scene');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.outputColorSpace = THREE.SRGBColorSpace;
+// The vendored build predates outputColorSpace; keep sRGB output either way.
+if ('outputColorSpace' in renderer && THREE.SRGBColorSpace) {
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+} else if (THREE.sRGBEncoding !== undefined) {
+  renderer.outputEncoding = THREE.sRGBEncoding;
+}
 
 const scene = new THREE.Scene();
 const SKY_TOP = new THREE.Color(0x4b86bd);
@@ -35,12 +45,17 @@ const sky = new THREE.Mesh(
 );
 scene.add(sky);
 
-scene.add(new THREE.AmbientLight(0xfff6e8, 0.55));
-scene.add(new THREE.HemisphereLight(0xd6e6ff, 0x5a6350, 1.5));
-const sun = new THREE.DirectionalLight(0xfff2dc, 2.6);
+// Light intensities below are authored for physical units (three >= 155). The
+// vendored build predates that, where the same number is about PI times brighter,
+// so scale them once to keep the intended exposure.
+const LIGHT = Number(THREE.REVISION) < 155 ? 1 / Math.PI : 1;
+
+scene.add(new THREE.AmbientLight(0xfff6e8, 0.55 * LIGHT));
+scene.add(new THREE.HemisphereLight(0xd6e6ff, 0x5a6350, 1.5 * LIGHT));
+const sun = new THREE.DirectionalLight(0xfff2dc, 2.6 * LIGHT);
 sun.position.set(-160, 240, 120);
 scene.add(sun);
-const fill = new THREE.DirectionalLight(0xbcd6f0, 1.15);
+const fill = new THREE.DirectionalLight(0xbcd6f0, 1.15 * LIGHT);
 fill.position.set(200, 140, -220);
 scene.add(fill);
 
@@ -94,7 +109,8 @@ const coinU = 0;
 const coinS = C.BRIDGE_LEN - 13;
 
 async function init() {
-  const base = import.meta.env.BASE_URL || './';
+  // The world data sits beside the page, so plain relative fetches need no base path.
+  const base = new URL('./', document.baseURI).href;
   const world = await loadWorld(base);
 
   const terrain = buildTerrain(world, { uMin: -330, uMax: 330, sMin: -270, sMax: 520, step: 2 });

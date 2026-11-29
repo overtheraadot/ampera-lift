@@ -62,23 +62,25 @@ never on it.
 ## Run it
 
 ```sh
-npm install
-npm run dev      # http://127.0.0.1:5199
-npm run build    # static build in dist/, deployable anywhere
+node serve.ts     # http://localhost:8080
 ```
 
-Built with Three.js and Vite. No backend, no tracking, no external assets: every block, sign,
-coin and tree colour is generated in code from the world data.
+`game/` is the whole game: plain static files with no build step. `game/index.html` loads the
+vendored Three.js as a global, then the ES modules in `game/src/`. No backend, no tracking, no
+external assets: every block, sign, coin and tree colour is generated in code from the world data.
 
 ## Project layout
 
 ```
-src/config.js    world placement, deck height, lift timings, player speeds
-src/world.js     binary world loader + greedy height-map terrain mesh and Musi
-src/bridge.js    deck, lifting span, two identical quartz towers, houses, coin
-src/main.js      renderer, sky, lighting, player, lift state machine, HUD, rounds
-index.html       HUD, title overlay, win overlay
-screenshots/     real renders of this build
+game/index.html        canvas, HUD, title overlay, win overlay, script tags
+game/styles.css        authored HUD and overlay styles
+game/src/config.js     world placement, deck height, lift timings, player speeds
+game/src/world.js      binary world loader + greedy height-map terrain mesh and Musi
+game/src/bridge.js     deck, lifting span, two identical quartz towers, houses, coin
+game/src/main.js       renderer, sky, lighting, player, lift state machine, HUD, rounds
+game/vendor/           vendored three.min.js, loaded as the global THREE
+game/world/            the extracted Palembang height map, surface palette and meta
+screenshots/           real renders of this build
 ```
 
 ## Verification

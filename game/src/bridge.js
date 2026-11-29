@@ -1,5 +1,4 @@
-import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+// Bridge, towers, city props and the coin. THREE is the vendored global.
 import {
   DECK_Y, ROAD_HALF, BRIDGE_LEN, LIFT_A, LIFT_B, TOWER_S, TOWER_HALF_S,
   LIFT_HEIGHT, BRIDGE_ANGLE, OX, OZ,
@@ -32,6 +31,52 @@ const MAT = {
   hazard: new THREE.MeshLambertMaterial({ color: 0xf2c53d }),
 };
 
+// ------------------------------------------------------------------ geometry merge
+// The browser build has no three/addons, so the builder packs its boxes and
+// cylinders into one indexed BufferGeometry itself. Every primitive used here
+// carries position, normal and uv, all non-interleaved.
+function mergeGeometries(list) {
+  let verts = 0;
+  let indices = 0;
+  for (const g of list) {
+    verts += g.getAttribute('position').count;
+    const idx = g.getIndex();
+    indices += idx ? idx.count : g.getAttribute('position').count;
+  }
+
+  const position = new Float32Array(verts * 3);
+  const normal = new Float32Array(verts * 3);
+  const uv = new Float32Array(verts * 2);
+  const index = verts > 65535 ? new Uint32Array(indices) : new Uint16Array(indices);
+
+  let vOff = 0;
+  let iOff = 0;
+  for (const g of list) {
+    const p = g.getAttribute('position');
+    const n = g.getAttribute('normal');
+    const t = g.getAttribute('uv');
+    position.set(p.array, vOff * 3);
+    if (n) normal.set(n.array, vOff * 3);
+    if (t) uv.set(t.array, vOff * 2);
+    const src = g.getIndex();
+    if (src) {
+      for (let i = 0; i < src.count; i++) index[iOff + i] = src.array[i] + vOff;
+      iOff += src.count;
+    } else {
+      for (let i = 0; i < p.count; i++) index[iOff + i] = vOff + i;
+      iOff += p.count;
+    }
+    vOff += p.count;
+  }
+
+  const merged = new THREE.BufferGeometry();
+  merged.setAttribute('position', new THREE.BufferAttribute(position, 3));
+  merged.setAttribute('normal', new THREE.BufferAttribute(normal, 3));
+  merged.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  merged.setIndex(new THREE.BufferAttribute(index, 1));
+  return merged;
+}
+
 class Builder {
   constructor() { this.buckets = new Map(); }
   add(key, geo) {
@@ -54,7 +99,7 @@ class Builder {
   flush(group) {
     for (const [key, list] of this.buckets) {
       if (!list.length) continue;
-      const merged = mergeGeometries(list, false);
+      const merged = mergeGeometries(list);
       if (!merged) continue;
       merged.computeBoundingSphere();
       group.add(new THREE.Mesh(merged, MAT[key]));

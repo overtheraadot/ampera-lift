@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ampera Lift — a walkable Palembang voxel bridge</title>
   <meta name="description" content="Walk the real Ampera Bridge in Palembang, built from OpenStreetMap data. Time the lifting span, grab the pink make.fun coin, and cross eight times." />
-  <script type="module" crossorigin src="./assets/index-B0I0VNJI.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CGN97CEI.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230b1220'/%3E%3Crect x='4' y='10' width='8' height='2' fill='%23f6f3ea'/%3E%3Crect x='5' y='4' width='2' height='7' fill='%23f6f3ea'/%3E%3Crect x='9' y='4' width='2' height='7' fill='%23f6f3ea'/%3E%3Crect x='7' y='7' width='2' height='2' fill='%23ff4fa3'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <canvas id="scene"></canvas>
@@ -61,5 +61,11 @@
 
   <div id="toast" class="hidden"></div>
 
+  <noscript>
+    <div class="panel">Ampera Lift needs JavaScript to run.</div>
+  </noscript>
+
+  <script src="./vendor/three.min.js"></script>
+  <script type="module" src="./src/main.js"></script>
 </body>
 </html>

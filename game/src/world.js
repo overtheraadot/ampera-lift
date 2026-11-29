@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+// Binary world loader and terrain mesher. THREE is the vendored global.
 import { DX, DZ, OX, OZ } from './config.js';
 
 const W = 3000;
