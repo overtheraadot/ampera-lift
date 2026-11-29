@@ -1,0 +1,14 @@
+{
+  "minY": -64,
+  "maxY": 24,
+  "waterCols": 0,
+  "palette": [
+    "minecraft:air"
+  ],
+  "counts": [
+    [
+      "minecraft:air",
+      9000000
+    ]
+  ]
+}

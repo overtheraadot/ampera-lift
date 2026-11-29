@@ -1,0 +1,22 @@
+import fs from 'node:fs';
+import zlib from 'node:zlib';
+import nbt from 'prismarine-nbt';
+const region=new URL('.world-src/map/Palembang/region/r.0.0.mca',import.meta.url).pathname;
+const fd=fs.openSync(region,'r');
+const head=Buffer.alloc(4096); fs.readSync(fd,head,0,4096,0);
+let first=-1;
+for(let i=0;i<1024;i++){const off=head.readUInt32BE(i*4); if(off) {first=i;break;}}
+const cx=first%32, cz=Math.floor(first/32);
+const off=(head.readUInt32BE(first*4)>>>8)*4096;
+const hdr=Buffer.alloc(5); fs.readSync(fd,hdr,0,5,off);
+const len=hdr.readUInt32BE(0), comp=hdr[4];
+const data=Buffer.alloc(len-1); fs.readSync(fd,data,0,len-1,off+5);
+const raw=comp===2?zlib.inflateSync(data):zlib.gunzipSync(data);
+const parsed=(await nbt.parse(raw)).parsed;
+console.log('parsed keys',Object.keys(parsed)); const v=nbt.simplify(parsed);
+console.log('chunk',cx,cz,'len',len,'comp',comp,'sections',v.sections?.length,'version',v.DataVersion);
+const s=v.sections.find(s=>s.block_states&&s.block_states.palette?.length>1);
+if(s) console.log('section',s.Y,'palette',JSON.stringify(s.block_states.palette).slice(0,500),'dataLen',s.block_states.data?.length);
+console.log('top-level keys',Object.keys(v));
+const s2=v.sections[v.sections.length-1];
+console.log('last section',Object.keys(s2), s2.block_states?.palette?.slice(0,5));

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.world-src/
+map-preview.png
+map-full.png
+.map/
+shots-tmp/

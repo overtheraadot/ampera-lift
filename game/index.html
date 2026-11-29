@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ampera Lift — a walkable Palembang voxel bridge</title>
+  <meta name="description" content="Walk the real Ampera Bridge in Palembang, built from OpenStreetMap data. Time the lifting span, grab the pink make.fun coin, and cross eight times." />
+  <script type="module" crossorigin src="./assets/index-Cgi3z8zn.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CGN97CEI.css">
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="card">
+        <span class="label">ROUND</span>
+        <span class="value" id="round">1 <em>/ 8</em></span>
+      </div>
+      <div class="card lift-card">
+        <span class="label">LIFT</span>
+        <span class="value" id="lift">SPAN DOWN</span>
+        <div class="bar"><i id="liftBar"></i></div>
+      </div>
+      <div class="card">
+        <span class="label">COINS</span>
+        <span class="value"><i class="coin-icon"></i><span id="coins">0</span> <em>/ 8</em></span>
+      </div>
+    </div>
+
+    <div id="crosshair"></div>
+    <div id="msg"></div>
+    <div id="objective">Cross to the far end · grab the pink make.fun coin · 8 crossings to win</div>
+    <div id="controls">WASD move · MOUSE look · SHIFT sprint · walking only — no flying</div>
+  </div>
+
+  <div id="overlay">
+    <div class="panel">
+      <p class="kicker">PALEMBANG · SOUTH SUMATRA · 1 BLOCK = 2 M</p>
+      <h1>AMPERA <span>LIFT</span></h1>
+      <p class="sub">The real Ampera Bridge over the Musi River, rebuilt from OpenStreetMap data. The centre span rises on a timer — and the gap between lifts gets shorter every round.</p>
+      <ul class="rules">
+        <li><b>Walk</b> the 11-block road straight through the two white towers.</li>
+        <li><b>Wait</b> for the lifting span to come down, then cross.</li>
+        <li><b>Collect</b> the pink make.fun coin at the far end — it sends you back to the start.</li>
+        <li><b>Win</b> after 8 crossings. No flying, no shortcuts.</li>
+      </ul>
+      <button id="startBtn">CLICK TO PLAY</button>
+      <p class="note">Mouse look uses pointer lock · press Esc to release</p>
+    </div>
+  </div>
+
+  <div id="win" class="hidden">
+    <div class="panel">
+      <p class="kicker">8 / 8 CROSSINGS</p>
+      <h1>YOU <span>MADE IT</span></h1>
+      <p class="sub">Every round, the span stayed down a little less. You still crossed all eight times.</p>
+      <button id="againBtn">PLAY AGAIN</button>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+
+</body>
+</html>
